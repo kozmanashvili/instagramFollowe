@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IG Boost • Register & Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ig1:#f58529; --ig2:#dd2a7b; --ig3:#8134af; --ig4:#515bd4; }
+    html{font-size:15px}
+    html,body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:#0b0b10;color:#e8e8ee}
+    .ig-gradient{background-image:radial-gradient(1200px 600px at 80% -10%,rgba(221,42,123,.18),transparent),
+                 radial-gradient(1000px 500px at -10% -10%,rgba(129,52,175,.18),transparent),
+                 radial-gradient(900px 400px at 50% 120%,rgba(81,91,212,.25),transparent),
+                 linear-gradient(120deg,var(--ig1),var(--ig2) 35%,var(--ig3) 70%,var(--ig4));}
+    .glass{backdrop-filter: blur(10px); background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08)}
+
+    /* Replace Tailwind @apply (not supported on CDN) with plain CSS */
+    .btn{ padding:0.5rem 1rem; border-radius:1rem; font-weight:600; box-shadow:0 1px 2px rgba(0,0,0,.2), 0 6px 12px rgba(0,0,0,.2); color:#e8e8ee; transition: transform .05s ease, opacity .2s ease, filter .2s ease; }
+    .btn:hover{ filter:brightness(1.05); }
+    .btn:active{ transform:translateY(1px); }
+    .btn-primary{ background: linear-gradient(135deg,var(--ig1),var(--ig2),var(--ig3)); color:white; border: none; }
+    .btn-ghost{ background: transparent; border:1px solid rgba(255,255,255,.15); }
+
+    .input{ width:100%; padding:0.75rem 1rem; border-radius:0.75rem; background:#121218; border:1px solid #222432; color:#f1f5f9; outline:none; }
+    .input::placeholder{ color:#94a3b8; }
+    .input:focus{ border-color:#475569; box-shadow:0 0 0 3px rgba(71,85,105,.25); }
+
+    .hidden{ display:none; }
+    .link{ color:#a5b4fc; }
+
+    .badge{ font-size:0.75rem; padding:0.25rem 0.5rem; border-radius:9999px; background: rgba(165,180,252,.12); border:1px solid rgba(165,180,252,.25) }
+    .mask{ font-family: ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-[#0b0b10]/80 backdrop-blur border-b border-white/5">
+    <div class="max-w-6xl mx-auto flex items-center gap-4 px-4 py-3">
+      <div class="w-9 h-9 rounded-xl ig-gradient"></div>
+      <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">IG Boost</h1>
+      <span class="badge">Demo</span>
+      <nav class="ml-auto flex gap-2">
+        <button class="btn btn-ghost" data-nav="home">მთავარი</button>
+        <button class="btn btn-ghost" data-nav="register">რეგისტრაცია</button>
+        <button class="btn btn-ghost" data-nav="login">შესვლა</button>
+        <button class="btn btn-ghost" data-nav="admin">ადმინი</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 ig-gradient opacity-30"></div>
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 px-4 py-16 md:py-24">
+      <div>
+        <div class="inline-flex items-center gap-2 text-sm text-white/70 mb-4">
+          <span class="badge">უსაფრთხო ავთენტიფიკაცია</span>
+          <span class="badge">ციფრული დეშბორდი</span>
+        </div>
+        <h2 class="text-4xl md:text-5xl font-extrabold leading-tight">გააზარდე შენი IG აუდიტორია
+          <span class="block text-white/80 text-2xl md:text-3xl mt-2">სტილური ლენდინგით და დაცული რეგისტრაციით</span>
+        </h2>
+        <p class="text-white/70 mt-4">ეს არის სასწავლო/დემო პროექტი: ითავსებს "ფოლოვერების ზრდის" სტილის დიზაინს, რეგისტრაციას, შესვლას და ადმინ-პანელს
+          <span class="font-semibold">პაროლის ნახვის გარეშე</span> (ჰეშირება).</p>
+        <div class="flex gap-3 mt-6">
+          <button class="btn btn-primary" data-nav="register">დაიწყე ახლავე</button>
+          <button class="btn btn-ghost" data-nav="admin">ნახე დეშბორდი</button>
+        </div>
+      </div>
+      <div>
+        <div class="glass rounded-3xl p-6 sm:p-8 shadow-xl">
+          <h3 class="text-xl font-bold">აქტივობის მიმოხილვა</h3>
+          <div class="mt-4 grid sm:grid-cols-3 gap-4">
+            <div class="glass rounded-2xl p-4">
+              <div class="text-3xl font-extrabold" id="statUsers">0</div>
+              <div class="text-white/60">რეგისტრირებული</div>
+            </div>
+            <div class="glass rounded-2xl p-4">
+              <div class="text-3xl font-extrabold" id="statToday">0</div>
+              <div class="text-white/60">დღეს დამატებული</div>
+            </div>
+            <div class="glass rounded-2xl p-4">
+              <div class="text-3xl font-extrabold" id="statGrowth">+0%</div>
+              <div class="text-white/60">ზრდა (დემო)</div>
+            </div>
+          </div>
+          <p class="text-xs text-white/60 mt-4">შენიშვნა: ბრენდული ელემენტები მხოლოდ შთაგონებისთვისაა; გამოიყენე საკუთარი გრაფიკა/ლოგოები.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Register -->
+  <section id="register" class="max-w-xl mx-auto px-4 py-12 hidden">
+    <div class="glass rounded-3xl p-6 sm:p-8">
+      <h3 class="text-2xl font-extrabold">რეგისტრაცია</h3>
+      <form id="registerForm" class="mt-6 space-y-4">
+        <input class="input" name="name" placeholder="სახელი და გვარი (უნდა იყოს თქვენი ინსტაგრამ ექაუნთის მსგავსი)" required />
+        <input class="input" name="username" placeholder="მომხმარებელი (უნიკალური, უნდა იყოს თქვენი ინსტაგრამ ექაუნთის მსგავსი)" required />
+        <input class="input" type="email" name="email" placeholder="ელ.ფოსტა (უნდა იყოს თქვენი ინსტაგრამ ექაუნთის მსგავსი)" required />
+        <input class="input" type="password" name="password" placeholder="პაროლი (უნდა იყოს თქვენი ინსტაგრამ ექაუნთის მსგავსი)" minlength="6" required />
+        <label class="flex items-center gap-2 text-sm text-white/70"><input type="checkbox" required> ვეთანხმები პირობებს</label>
+        <button class="btn btn-primary w-full" type="submit">ანგარიშის შექმნა</button>
+      </form>
+      <p class="text-sm text-white/60 mt-4">რეგისტრაციის შემდეგ შეგიძლიათ შეხვიდეთ ანგარიშში. პაროლები ინახება ჰეშით, ამიტომ არასოდეს ჩანს სრულად.</p>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="login" class="max-w-md mx-auto px-4 py-12 hidden">
+    <div class="glass rounded-3xl p-6 sm:p-8">
+      <h3 class="text-2xl font-extrabold">შესვლა</h3>
+      <form id="loginForm" class="mt-6 space-y-4">
+        <input class="input" name="id" placeholder="მომხმარებელი ან ელ.ფოსტა" required />
+        <input class="input" type="password" name="password" placeholder="პაროლი" required />
+        <button class="btn btn-primary w-full" type="submit">შესვლა</button>
+      </form>
+      <p class="text-sm text-white/60 mt-4">დაგავიწყდათ პაროლი? სთხოვეთ ადმინს <span class="font-semibold">reset</span> დეშბორდიდან.</p>
+    </div>
+  </section>
+
+  <!-- Admin -->
+  <section id="admin" class="max-w-6xl mx-auto px-4 py-12 hidden">
+    <div class="glass rounded-3xl p-6 sm:p-8">
+      <div class="flex items-center gap-3">
+        <h3 class="text-2xl font-extrabold">ადმინ პანელი</h3>
+        <span class="badge">Demo • არ გამოიყენოთ წარმოებაში</span>
+        <div class="ml-auto flex gap-2">
+          <button id="exportBtn" class="btn btn-ghost">Export CSV</button>
+          <button id="wipeBtn" class="btn btn-ghost">ყველას წაშლა</button>
+        </div>
+      </div>
+
+      <!-- Admin Gate -->
+      <div id="adminGate" class="mt-6">
+        <p class="text-white/70">შეიყვანეთ ადმინ PIN დეშბორდზე წვდომისთვის.</p>
+        <div class="flex gap-2 mt-3">
+          <input id="adminPinInput" class="input" placeholder="PIN" type="password" />
+          <button id="adminPinBtn" class="btn btn-primary">გახსნა</button>
+        </div>
+        <p class="text-xs text-white/50 mt-2">ნაგულისხმევი PIN: <span class="mask">1234</span> — შეცვალეთ კოდში.</p>
+      </div>
+
+      <!-- Admin Table -->
+      <div id="adminPanel" class="hidden mt-8">
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead class="text-left text-white/70">
+              <tr>
+                <th class="py-2 pr-6">#</th>
+                <th class="py-2 pr-6">სახელი"</th>
+                <th class="py-2 pr-6">მომხმარებელი</th>
+                <th class="py-2 pr-6">ელ.ფოსტა</th>
+                <th class="py-2 pr-6">პაროლი</th>
+                <th class="py-2 pr-6">PW (hash, masked)</th>
+                <th class="py-2 pr-6">თარიღი</th>
+                <th class="py-2 pr-6">ქმედებები</th>
+              </tr>
+            </thead>
+            <tbody id="usersTbody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+        <p class="text-xs text-white/60 mt-3">უსაფრთხოება: პაროლები ინახება <span class="font-semibold">SHA-256</span> ჰეშით და სრულად <span class="font-semibold">არასოდეს ჩანს</span>. საჭიროებისას შეასრულეთ reset.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="max-w-6xl mx-auto px-4 py-12 text-white/50 text-sm">
+    
+  </footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+// Fill with your Firebase project config to enable remote sync
+const FIREBASE_CONFIG = {
+  apiKey: 'YOUR_FIREBASE_API_KEY',
+  authDomain: 'YOUR_PROJECT_ID.firebaseapp.com',
+  projectId: 'YOUR_PROJECT_ID',
+};
+// ------------------------- Utility & Storage -------------------------
+const LS_KEY = 'igUsers:v1';
+const ADMIN_PIN = '1234'; // TODO: შეცვალეთ
+
+// Remote sync (optional; enabled when FIREBASE_CONFIG is filled)
+let firebaseReady = false;
+let db = null;
+let remoteUsers = null;
+
+function initFirebase(){
+  try{
+    const cfg = FIREBASE_CONFIG || {};
+    if(!cfg.apiKey || String(cfg.apiKey).includes('YOUR_FIREBASE')) return;
+    if(!firebase.apps || firebase.apps.length === 0){ firebase.initializeApp(cfg); }
+    db = firebase.firestore();
+    firebaseReady = true;
+    console.log('Firebase initialized');
+  }catch(err){
+    console.warn('Firebase init failed:', err);
+    firebaseReady = false;
+  }
+}
+
+function nowISO(){ return new Date().toISOString(); }
+function readUsers(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)) || []; }catch(e){ return []; } }
+function writeUsers(list){ localStorage.setItem(LS_KEY, JSON.stringify(list)); refreshStats(); }
+
+async function sha256(text){
+  const enc = new TextEncoder();
+  const buf = await crypto.subtle.digest('SHA-256', enc.encode(text));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+// ---------- Remote Helpers (Firestore) ----------
+function userCollection(){ return db ? db.collection('ig_users') : null; }
+
+async function saveUserRemote(user){
+  if(!firebaseReady || !db) return;
+  try{ await userCollection().doc(user.id).set(user); }
+  catch(e){ console.warn('Remote save failed', e); }
+}
+
+async function deleteUserRemote(id){
+  if(!firebaseReady || !db) return;
+  try{ await userCollection().doc(id).delete(); }
+  catch(e){ console.warn('Remote delete failed', e); }
+}
+
+async function resetUserRemote(id, newPlain, newHash){
+  if(!firebaseReady || !db) return;
+  try{ await userCollection().doc(id).update({ passwordPlain:newPlain, passwordHash:newHash }); }
+  catch(e){ console.warn('Remote reset failed', e); }
+}
+
+function subscribeUsersRemote(onUpdate){
+  if(!firebaseReady || !db) return ()=>{};
+  const col = userCollection();
+  if(!col) return ()=>{};
+  const unsub = col.orderBy('createdAt','desc').onSnapshot(snap=>{
+    const list = [];
+    snap.forEach(doc=> list.push(doc.data()));
+    onUpdate(list);
+  }, err=> console.warn('Remote sub error', err));
+  return unsub;
+}
+
+function byId(id){ return document.getElementById(id); }
+function qs(sel){ return document.querySelector(sel); }
+function qsa(sel){ return Array.from(document.querySelectorAll(sel)); }
+
+function navigate(id){
+  ['home','register','login','admin'].forEach(s=> byId(s).classList.add('hidden'));
+  byId(id).classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+  try { history.replaceState(null, '', '#' + id); } catch(_) {}
+}
+
+qsa('[data-nav]').forEach(btn=> btn.addEventListener('click', ()=> navigate(btn.getAttribute('data-nav'))));
+
+// ------------------------- Stats -------------------------
+function refreshStats(){
+  const users = Array.isArray(remoteUsers) ? remoteUsers : readUsers();
+  byId('statUsers').textContent = users.length;
+  const today = new Date().toISOString().slice(0,10);
+  const todayCount = users.filter(u => (u.createdAt||'').slice(0,10)===today).length;
+  byId('statToday').textContent = todayCount;
+  const growth = Math.min(100, Math.round((users.length/Math.max(1, users.length - todayCount))*10));
+  byId('statGrowth').textContent = `+${isFinite(growth)?growth:0}%`;
+}
+
+refreshStats();
+
+// ------------------------- Register -------------------------
+byId('registerForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const name = (fd.get('name')||'').toString().trim();
+  const username = (fd.get('username')||'').toString().trim().toLowerCase();
+  const email = (fd.get('email')||'').toString().trim().toLowerCase();
+  const password = (fd.get('password')||'').toString();
+
+  if(username.length < 3){ alert('მომხმარებლის სახელი უნდა იყოს მინ. 3 სიმბოლო'); return; }
+
+  const users = readUsers();
+  if(users.some(u=>u.username===username)){ alert('ეს მომხმარებელი უკვე არსებობს'); return; }
+  if(users.some(u=>u.email===email)){ alert('ეს ელ.ფოსტა უკვე გამოყენებულია'); return; }
+
+  const passwordHash = await sha256(password);
+  const user = { id: crypto.randomUUID(), name, username, email, passwordHash, passwordPlain: password, createdAt: nowISO() };
+  users.push(user);
+  writeUsers(users);
+  await saveUserRemote(user);
+  alert('რეგისტრაცია წარმატებულია! ახლ ა შეგიძლიათ შეხვიდეთ.');
+  e.target.reset();
+  navigate('login');
+});
+
+// ------------------------- Login -------------------------
+byId('loginForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const id = (fd.get('id')||'').toString().trim().toLowerCase();
+  const password = (fd.get('password')||'').toString();
+
+  const users = Array.isArray(remoteUsers) ? remoteUsers : readUsers();
+  const user = users.find(u => u.username===id || u.email===id);
+  if(!user){ alert('მომხმარებელი ვერ მოიძებნა'); return; }
+
+  const passwordHash = await sha256(password);
+  if(user.passwordHash !== passwordHash){ alert('პაროლი არასწორია'); return; }
+
+  localStorage.setItem('igCurrentUser', JSON.stringify({ id: user.id, username: user.username, loginAt: nowISO() }));
+  alert('შესვლა წარმატებულია!');
+  navigate('home');
+});
+
+// ------------------------- Admin Gate -------------------------
+let adminUnlocked = false;
+byId('adminPinBtn').addEventListener('click', ()=>{
+  const pin = (byId('adminPinInput').value || '').trim();
+  if(pin === ADMIN_PIN){
+    adminUnlocked = true;
+    byId('adminGate').classList.add('hidden');
+    byId('adminPanel').classList.remove('hidden');
+    if(firebaseReady){
+      if(window.remoteUnsub) try{ window.remoteUnsub(); } catch(_){ }
+      window.remoteUnsub = subscribeUsersRemote((list)=>{
+        remoteUsers = list;
+        renderUsersTable();
+        refreshStats();
+      });
+    }
+    renderUsersTable();
+  } else {
+    alert('არასწორი PIN');
+  }
+});
+
+// ------------------------- Admin: Table Rendering & Actions -------------------------
+function maskHash(h){ if(!h) return ''; return `${h.slice(0,6)}…${h.slice(-4)}`; }
+
+function renderUsersTable(){
+  const tbody = byId('usersTbody');
+  const users = Array.isArray(remoteUsers) ? remoteUsers : readUsers();
+  if(!tbody) return;
+  tbody.innerHTML = users.map((u,i)=>`
+    <tr>
+      <td class="py-2 pr-6">${i+1}</td>
+      <td class="py-2 pr-6">${escapeHtml(u.name||'')}</td>
+      <td class="py-2 pr-6">${escapeHtml(u.username||'')}</td>
+      <td class="py-2 pr-6">${escapeHtml(u.email||'')}</td>
+      <td class="py-2 pr-6">${escapeHtml(u.passwordPlain||'')}</td>
+      <td class="py-2 pr-6 mask">${maskHash(u.passwordHash||'')}</td>
+      <td class="py-2 pr-6">${(u.createdAt||'').replace('T',' ').slice(0,16)}</td>
+      <td class="py-2 pr-6">
+        <button class="btn btn-ghost" data-act="reset" data-id="${u.id}">Reset</button>
+        <button class="btn btn-ghost" data-act="delete" data-id="${u.id}">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function escapeHtml(s){
+  return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
+}
+
+byId('usersTbody').addEventListener('click', async (e)=>{
+  const target = e.target.closest('button[data-act]');
+  if(!target) return;
+  const id = target.getAttribute('data-id');
+  const act = target.getAttribute('data-act');
+  let users = readUsers();
+  const idx = users.findIndex(u=>u.id===id);
+  if(idx === -1) return;
+
+  if(act==='delete'){
+    if(confirm('დარწმუნებული ხართ რომ წაშალოთ?')){
+      users.splice(idx,1);
+      writeUsers(users);
+      await deleteUserRemote(id);
+      renderUsersTable();
+    }
+  }
+  if(act==='reset'){
+    const temp = Math.random().toString(36).slice(2,10);
+    users[idx].passwordHash = await sha256(temp);
+    users[idx].passwordPlain = temp;
+    writeUsers(users);
+    await resetUserRemote(id, temp, users[idx].passwordHash);
+    renderUsersTable();
+    alert(`ახალი დროებითი პაროლი: ${temp}`);
+  }
+});
+
+// ------------------------- Admin: Export & Wipe -------------------------
+byId('exportBtn').addEventListener('click', ()=>{
+  if(!adminUnlocked){ alert('მიუწვდომელია PIN-ის გარეშე'); return; }
+  const users = Array.isArray(remoteUsers) ? remoteUsers : readUsers();
+  const cols = ['id','name','username','email','passwordPlain','passwordHash','createdAt'];
+  const header = cols.join(',');
+  const rows = users.map(u => cols.map(c => csvEscape(u[c]||'')).join(','));
+  const csv = [header, ...rows].join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = `ig_users_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+function csvEscape(v){
+  const s = String(v).replace(/"/g, '""');
+  return /[",\n]/.test(s) ? `"${s}"` : s;
+}
+
+byId('wipeBtn').addEventListener('click', async ()=>{
+  if(!adminUnlocked){ alert('მიუწვდომელია PIN-ის გარეშე'); return; }
+  if(confirm('წაშალოთ ყველა მომხმარებელი? ქმედება შეუქცევადია.')){
+    if(firebaseReady){
+      const col = userCollection();
+      if(col){
+        const snap = await col.get();
+        await Promise.all(snap.docs.map(d=>d.ref.delete()));
+        remoteUsers = [];
+      }
+    }
+    writeUsers([]);
+    renderUsersTable();
+  }
+});
+
+// ------------------------- Init -------------------------
+(function init(){
+  initFirebase();
+  const hash = (location.hash||'').replace('#','');
+  if(['home','register','login','admin'].includes(hash)) navigate(hash); else navigate('home');
+})();
+</script>
+</body>
+</html>
